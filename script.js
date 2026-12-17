@@ -1,169 +1,172 @@
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-for (const button of document.querySelectorAll("[data-carousel]")) {
-  button.addEventListener("click", () => {
-    const track = document.getElementById(button.dataset.carousel);
-    const card = track.firstElementChild;
-    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({
-      left: (card.getBoundingClientRect().width + gap) * Number(button.dataset.direction),
-      behavior: reducedMotion.matches ? "instant" : "smooth",
-    });
-  });
-}
-
-const scenarios = {
-  presentation: [
-    "Bonjour ! Je m’appelle Camille. Et vous, comment vous appelez-vous ?",
-    "Enchantée ! Vous habitez dans quelle ville ?",
-    "Qu’est-ce que vous aimez faire pendant votre temps libre ?",
-    "Une dernière question : pourquoi est-ce que vous apprenez le français ?",
-    "Merci pour la conversation ! À bientôt.",
-  ],
-  cafe: [
-    "Bonjour, bienvenue ! Qu’est-ce que vous prenez ?",
-    "Vous souhaitez aussi quelque chose à manger ?",
-    "Très bien. C’est pour ici ou à emporter ?",
-    "Ça fait huit euros. Vous payez par carte ou en espèces ?",
-    "Merci et bonne journée !",
-  ],
-  gare: [
-    "Bonjour ! Je peux vous aider ? Où allez-vous ?",
-    "Pour quelle date voulez-vous un billet ?",
-    "Vous préférez voyager le matin ou l’après-midi ?",
-    "Vous voulez un aller simple ou un aller-retour ?",
-    "Voici votre billet. Le train part de la voie deux. Bon voyage !",
-  ],
+const planMode = document.querySelector("#plan-mode");
+const planView = document.querySelector("#plan-view");
+const planGroups = {
+  base: document.querySelector("#planos-base"),
+  personal: document.querySelector("#planos-personal"),
+};
+const modeNames = {
+  base: "Base Essentielle",
+  personal: "Aulas personalizadas",
 };
 
-const topic = document.querySelector("#chat-topic");
-const chatLog = document.querySelector("#chat-log");
-const chatInput = document.querySelector("#chat-input");
-let turn = 0;
-
-function addChatMessage(message, isUser = false) {
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
-  if (isUser) paragraph.className = "chat-user";
-  chatLog.append(paragraph);
-  chatLog.scrollTop = chatLog.scrollHeight;
+function showPlans(mode) {
+  planMode.value = mode;
+  for (const [key, group] of Object.entries(planGroups)) {
+    group.dataset.active = String(key === mode);
+  }
 }
 
-function resetChat() {
-  turn = 0;
-  chatLog.replaceChildren();
-  chatInput.value = "";
-  addChatMessage(scenarios[topic.value][0]);
+function modeFromHash() {
+  return Object.keys(planGroups).find(mode => location.hash === "#planos-" + mode);
 }
 
-topic.addEventListener("change", resetChat);
-document.querySelector("#chat-reset").addEventListener("click", () => {
-  resetChat();
-  chatInput.focus();
+showPlans(modeFromHash() || "base");
+planView.hidden = false;
+planMode.addEventListener("change", () => {
+  showPlans(planMode.value);
+  if (modeFromHash()) history.replaceState(history.state, "", "#planos-" + planMode.value);
 });
-document.querySelector("#chat-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const reply = chatInput.value.trim();
-  if (!reply) return;
-
-  const lines = scenarios[topic.value];
-  addChatMessage(reply, true);
-  chatInput.value = "";
-
-  if (turn < lines.length - 1 && /^(bonjour|salut|bonsoir|coucou|oi|ol[áa]|hello)[!?.\s]*$/i.test(reply)) {
-    addChatMessage("Bonjour ! " + lines[turn].split(/[!.] /).at(-1));
-  } else if (turn < lines.length - 1) {
-    turn += 1;
-    addChatMessage(lines[turn]);
-  } else {
-    addChatMessage("Vous pouvez recommencer ou choisir une autre situation pour continuer.");
+for (const link of document.querySelectorAll("[data-show-plan]")) {
+  link.addEventListener("click", () => showPlans(link.dataset.showPlan));
+}
+window.addEventListener("hashchange", () => {
+  const mode = modeFromHash();
+  if (mode && mode !== planMode.value) {
+    showPlans(mode);
+    planGroups[mode].scrollIntoView();
   }
 });
-resetChat();
+
+const questions = [
+  {
+    question: "Comment vous appelez-vous ?",
+    before: "Use ",
+    phrase: "Je m’appelle",
+    after: " antes do seu nome.",
+    example: "Je m’appelle Léa.",
+  },
+  {
+    question: "Qu’est-ce que vous prenez ?",
+    before: "Em um café, comece o pedido com ",
+    phrase: "Je voudrais",
+    after: " e diga o que quer beber.",
+    example: "Je voudrais un café, s’il vous plaît.",
+  },
+  {
+    question: "Où est la gare ?",
+    before: "Você pode começar com ",
+    phrase: "Elle est",
+    after: " e indicar a direção ou um ponto de referência.",
+    example: "Elle est au bout de cette rue.",
+  },
+];
+const question = document.querySelector("#exercise-question");
+const exerciseProgress = document.querySelector("#exercise-progress");
+const hint = document.querySelector("#exercise-hint");
+const example = document.querySelector("#exercise-example");
+const hintText = document.querySelector("#hint-text");
+const exampleText = document.querySelector("#example-text");
+const back = document.querySelector("#exercise-back");
+const next = document.querySelector("#exercise-next");
+let questionIndex = 0;
+
+function showQuestion(index) {
+  questionIndex = index;
+  const item = questions[index];
+  const phrase = document.createElement("em");
+  phrase.lang = "fr";
+  phrase.textContent = item.phrase;
+
+  question.textContent = item.question;
+  exerciseProgress.textContent = "Exercício guiado · Pergunta " + (index + 1) + " de " + questions.length;
+  hintText.replaceChildren(item.before, phrase, item.after);
+  exampleText.textContent = item.example;
+  hint.open = false;
+  example.open = false;
+  back.hidden = index === 0;
+  next.textContent = index === questions.length - 1 ? "Recomeçar" : "Próxima pergunta";
+  question.focus({ preventScroll: true });
+}
+
+back.addEventListener("click", () => showQuestion(questionIndex - 1));
+next.addEventListener("click", () => showQuestion((questionIndex + 1) % questions.length));
+document.querySelector("#exercise-actions").hidden = false;
 
 const interest = document.querySelector("#interest-form");
-interest.querySelector('button[type="submit"]').disabled = false;
-const notice = document.querySelector("#interest-error");
+const interestMode = document.querySelector("#interest-mode");
 const planNotice = document.querySelector("#selected-plan");
+const planName = document.querySelector("#plan-name");
+const formError = document.querySelector("#interest-error");
 const preview = document.querySelector("#message-preview");
 const messageField = document.querySelector("#message-text");
 const copyStatus = document.querySelector("#copy-status");
 let selectedPlan = null;
 
-function clearPlan() {
-  selectedPlan = null;
-  planNotice.hidden = true;
+function setInterestPlan(plan) {
+  selectedPlan = plan;
+  planNotice.hidden = !plan;
+  planName.textContent = plan ? "Plano escolhido: " + plan.name : "";
+  preview.hidden = true;
 }
 
 for (const link of document.querySelectorAll("[data-plan]")) {
-  link.addEventListener("click", () => {
-    const option = document.querySelector("#interest-" + link.dataset.mode);
-    option.checked = true;
-    selectedPlan = { name: link.dataset.plan, option };
-    planNotice.textContent = "Plano escolhido: " + selectedPlan.name;
-    planNotice.hidden = false;
-    preview.hidden = true;
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    interestMode.value = link.dataset.mode;
+    setInterestPlan({ name: link.dataset.plan, mode: link.dataset.mode });
+    formError.hidden = true;
+    if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+    document.querySelector("#interesse").scrollIntoView();
+    interest.elements.nome.focus({ preventScroll: true });
   });
 }
 
+document.querySelector("#clear-plan").addEventListener("click", () => {
+  setInterestPlan(null);
+  interestMode.focus();
+});
 interest.addEventListener("input", () => {
-  notice.hidden = true;
+  if (selectedPlan && selectedPlan.mode !== interestMode.value) setInterestPlan(null);
   preview.hidden = true;
-  if (selectedPlan && !selectedPlan.option.checked) clearPlan();
+  formError.hidden = true;
 });
 
 interest.addEventListener("submit", event => {
   event.preventDefault();
-  const data = new FormData(interest);
-  const field = name => String(data.get(name) || "").trim();
-  const phone = field("whatsapp");
-  const instagram = field("instagram");
-  const modalities = data.getAll("modalidade");
-  const name = field("nome");
-  const city = field("cidade");
-  const goal = field("objetivo");
-  let error = "";
+  const fields = new FormData(interest);
+  const name = String(fields.get("nome") || "").trim();
+  const goal = String(fields.get("objetivo") || "").trim();
+  const mode = interestMode.value;
 
-  if (!(name && city && goal)) {
-    error = "Preencha o nome, a cidade e o país e conte seu objetivo.";
-  } else if (phone && phone.replace(/\D/g, "").length < 8) {
-    error = "Revise o número de WhatsApp com DDD.";
-  } else if (!(phone || instagram)) {
-    error = "Informe seu WhatsApp ou Instagram para receber um retorno.";
-  } else if (modalities.length === 0) {
-    error = "Escolha pelo menos uma modalidade de aula.";
+  if (!name) {
+    formError.textContent = "Digite o seu nome para preparar a mensagem.";
+    formError.hidden = false;
+    interest.elements.nome.focus();
+    return;
   }
 
-  notice.textContent = error;
-  notice.hidden = !error;
-  if (error) return;
-
-  const lines = [
-    "Oi, Ísis! Tenho interesse nas suas aulas de francês.",
-    "",
-    "Nome: " + name,
-    "Cidade e país: " + city,
-    "Meu objetivo: " + goal,
-    "Experiência com francês: " + field("experiencia"),
-    "Tenho interesse em: " + modalities.join("; "),
-  ];
-  if (phone) lines.push("WhatsApp: " + phone);
-  if (instagram) lines.push("Instagram: " + instagram);
+  const lines = ["Oi, Ísis! Meu nome é " + name + " e tenho interesse nas suas aulas de francês."];
+  lines.push(mode ? "Modalidade: " + modeNames[mode] : "Você pode me ajudar a escolher a modalidade?");
   if (selectedPlan) lines.push("Plano: " + selectedPlan.name);
+  if (goal) lines.push("Meu objetivo: " + goal);
+  lines.push("Você pode me contar quais horários estão disponíveis?");
+
   messageField.value = lines.join("\n");
-  copyStatus.textContent = "Copie a mensagem e cole na conversa para enviar.";
+  copyStatus.textContent = "Cole a mensagem na conversa para enviar.";
   preview.hidden = false;
-  messageField.focus({ preventScroll: true });
-  preview.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "nearest" });
+  messageField.focus();
 });
 
 document.querySelector("#copy-message").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(messageField.value);
-    copyStatus.textContent = "Mensagem copiada. Abra a conversa e cole o texto para enviar.";
+    copyStatus.textContent = "Mensagem copiada. Cole o texto na conversa do Instagram.";
   } catch {
     messageField.focus();
     messageField.select();
-    copyStatus.textContent = "A mensagem está selecionada. Use a opção de copiar do seu dispositivo.";
+    copyStatus.textContent = "O texto está selecionado. Use a opção de copiar do seu dispositivo.";
   }
 });
+
+interest.hidden = false;
