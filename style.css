@@ -1,27 +1,47 @@
-/* Cormorant Garamond, supplied by Google Fonts. */
+/* Inter and Poppins, loaded from Google Fonts. */
 @font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'Inter';
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url('https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2') format('woff2');
+  src: url(https://fonts.gstatic.com/s/inter/v21/UcC53FwrK3iLTcvneQg7Ca725JhhKnNqk6L5UUM.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Satoshi, supplied by Indian Type Foundry via Fontshare. */
 @font-face {
-  font-family: 'Satoshi';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 300 900;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2') format('woff2');
+  src: url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiDyp8kv8JHgFVrJJLmr19VF9eO.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
@@ -37,14 +57,14 @@
   --muted: #4e5d78;
   --rule: #cdd8eb;
   --white: #fff;
-  --display: "Cormorant Garamond", Georgia, serif;
-  --body-font: Satoshi, sans-serif;
+  --display: Poppins, sans-serif;
+  --body-font: Inter, sans-serif;
   --text-compact: .8rem;
   --text-body: 1rem;
   --text-subtitle: 1.25rem;
   --title-small: clamp(1.25rem, 2vw, 1.5625rem);
   --title-section: clamp(1.953125rem, 4.2vw, 3.815rem);
-  --title-hero: clamp(2.4414rem, 6.1vw, 4.768rem);
+  --title-hero: clamp(2.25rem, 5.7vw, 4.1rem);
   --title-leading: 1.15;
   --title-tracking: -.02em;
   --radius-card: 7px;
@@ -141,7 +161,7 @@ img { display: block; max-width: 100%; height: auto; }
   pointer-events: none;
 }
 .home-wordmark { display: inline-block; font-family: var(--display); font-size: clamp(1.5625rem, 3vw, 2.4414rem); letter-spacing: var(--title-tracking); font-weight: 600; text-decoration: none; line-height: 1.1; }
-.home-wordmark i { margin-left: .08em; color: var(--sky); font: italic 500 1em var(--display); letter-spacing: inherit; }
+.home-wordmark i { margin-left: .08em; color: var(--sky); font: italic 600 1em var(--display); letter-spacing: inherit; }
 .home-nav { display: flex; justify-content: center; gap: 18px; margin-top: 13px; font-size: .85rem; font-weight: 500; color: var(--sky); }
 .home-nav a { text-decoration: none; }
 .home-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -157,7 +177,7 @@ img { display: block; max-width: 100%; height: auto; }
 .home-scene-panel { position: absolute; left: 29%; top: 4%; width: 42%; height: 100%; border-radius: var(--radius-card); background: #294b8b; }
 .home-bust { position: absolute; z-index: 2; left: 50%; top: -35px; width: clamp(282px, 34vw, 425px); max-width: none; transform: translateX(-50%); }
 .home-study-card { position: absolute; display: grid; align-content: end; width: 24%; min-height: 90px; padding: 12px 14px; border: 1px solid #ffffff50; border-radius: var(--radius-card); text-align: left; }
-.home-study-card span { font: italic 500 clamp(1rem, 2.4vw, 1.5625rem)/var(--title-leading) var(--display); }
+.home-study-card span { font: italic 600 clamp(1rem, 2.4vw, 1.5625rem)/var(--title-leading) var(--display); }
 .home-study-card small { margin-top: 7px; font-size: clamp(.62rem, 1.2vw, .77rem); line-height: 1.25; }
 .home-study-left { left: 9%; top: 18%; transform: rotate(-9deg); background: #e8eefc; color: var(--navy); }
 .home-study-right { right: 8%; top: 16%; transform: rotate(8deg); background: #314f8d; color: white; }
@@ -193,7 +213,7 @@ img { display: block; max-width: 100%; height: auto; }
 .teacher { background: var(--sky); padding-block: clamp(58px, 8vw, 100px); }
 .teacher-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; max-width: 970px; }
 .portrait { position: relative; isolation: isolate; overflow: hidden; min-height: 480px; border-radius: 16px; background: #607396; }
-.portrait-type { position: absolute; top: 6%; left: 7%; color: #eff3fb9c; font: italic 500 clamp(3.052rem, 8vw, 7.45rem)/1 var(--display); }
+.portrait-type { position: absolute; top: 6%; left: 7%; color: #eff3fb9c; font: italic 600 clamp(3.052rem, 8vw, 7.45rem)/1 var(--display); }
 .bio-flag { position: absolute; width: 66%; right: -12%; top: 11%; transform: rotate(17deg); opacity: .8; }
 .bio-bust { position: absolute; width: 91%; left: 45%; bottom: -16%; transform: translateX(-50%); }
 .portrait-caption { position: absolute; display: grid; gap: 4px; left: 20px; bottom: 20px; padding: 13px 17px; border-radius: 8px; background: var(--navy); color: white; }
@@ -236,7 +256,7 @@ img { display: block; max-width: 100%; height: auto; }
 .carousel-controls button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #8099c5; background: transparent; color: white; font-size: 1.5rem; line-height: 1; }
 .carousel-controls button:hover { background: #36568c; }
 .example-card { flex: 0 0 min(278px, 85%); scroll-snap-align: start; border-radius: var(--radius-card); background: var(--paper); color: var(--navy); padding: 22px; border-top: 4px solid var(--red); }
-.example-card span { font: italic 500 var(--text-subtitle)/var(--title-leading) var(--display); color: var(--red-hover); }
+.example-card span { font: italic 600 var(--text-subtitle)/var(--title-leading) var(--display); color: var(--red-hover); }
 .example-card h4 { margin-top: 14px; }
 .example-card p { color: var(--muted); margin-top: 8px; }
 
